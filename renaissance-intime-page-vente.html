@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Renaissance Intime — Laetitia, sexologue clinicienne</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F8F4EE;
+    --warm-white: #FDFAF6;
+    --dusty-rose: #C9A99A;
+    --deep-rose: #9B5E52;
+    --terracotta: #B86B5A;
+    --charcoal: #2C2420;
+    --mid: #6B5750;
+    --light-mid: #A8938C;
+    --pale-rose: #EFE0D8;
+    --pale-sage: #E8EDE6;
+    --gold: #C4A46B;
+    --gold-light: #E8D9B8;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warm-white);
+    color: var(--charcoal);
+    font-size: 16px;
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+
+  /* TYPO */
+  .serif { font-family: 'Cormorant Garamond', serif; }
+
+  h1, h2, h3 { font-family: 'Cormorant Garamond', serif; font-weight: 400; line-height: 1.2; }
+
+  p { margin-bottom: 1rem; }
+  p:last-child { margin-bottom: 0; }
+
+  strong { font-weight: 500; }
+
+  em { font-style: italic; }
+
+  /* LAYOUT */
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  section { padding: 5rem 0; }
+
+  /* BUTTONS */
+  .btn {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    background: var(--charcoal);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: background 0.25s, color 0.25s;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn:hover { background: var(--deep-rose); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--charcoal);
+    border: 1px solid var(--charcoal);
+  }
+  .btn-outline:hover { background: var(--charcoal); color: var(--cream); }
+
+  .btn-center { text-align: center; margin-top: 2.5rem; }
+
+  /* DIVIDERS */
+  .rule {
+    display: block;
+    width: 48px;
+    height: 1px;
+    background: var(--dusty-rose);
+    margin: 2rem auto;
+  }
+
+  .rule-left {
+    margin-left: 0;
+  }
+
+  /* ======== HERO ======== */
+  #hero {
+    background: var(--cream);
+    padding: 7rem 0 6rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--pale-rose) 0%, transparent 70%);
+    opacity: 0.6;
+    pointer-events: none;
+  }
+
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--light-mid);
+    margin-bottom: 2rem;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  #hero h1 {
+    font-size: clamp(2.8rem, 6vw, 4.2rem);
+    color: var(--charcoal);
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+    font-style: italic;
+  }
+
+  #hero h1 span {
+    font-style: normal;
+    font-weight: 500;
+    color: var(--deep-rose);
+  }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    color: var(--mid);
+    max-width: 560px;
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+  }
+
+  .hero-cta-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .hero-note {
+    font-size: 12px;
+    color: var(--light-mid);
+    letter-spacing: 0.05em;
+  }
+
+  /* ======== MIROIR ======== */
+  #miroir {
+    background: var(--warm-white);
+  }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--light-mid);
+    margin-bottom: 1.5rem;
+  }
+
+  #miroir h2 {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    margin-bottom: 2rem;
+    font-weight: 300;
+    font-style: italic;
+  }
+
+  .thought-list {
+    list-style: none;
+    margin: 2.5rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .thought-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--pale-rose);
+    border-left: 2px solid var(--dusty-rose);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--mid);
+    line-height: 1.5;
+  }
+
+  .thought-quote {
+    color: var(--dusty-rose);
+    font-size: 2rem;
+    line-height: 1;
+    flex-shrink: 0;
+    margin-top: -4px;
+  }
+
+  /* ======== SURFACE & RACINE ======== */
+  #racine {
+    background: var(--cream);
+  }
+
+  #racine h2 {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    margin-bottom: 0.5rem;
+    font-weight: 300;
+    font-style: italic;
+  }
+
+  .deux-colonnes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin: 3rem 0;
+  }
+
+  .colonne-block {
+    padding: 2rem;
+  }
+
+  .colonne-surface {
+    background: var(--pale-rose);
+  }
+
+  .colonne-racine-bg {
+    background: var(--charcoal);
+    color: var(--cream);
+  }
+
+  .colonne-block .col-label {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+    opacity: 0.6;
+  }
+
+  .colonne-block ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .colonne-block ul li {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    padding-left: 1rem;
+    border-left: 1px solid currentColor;
+    opacity: 0.85;
+  }
+
+  /* ======== FAUX REMÈDES ======== */
+  #faux-remedes {
+    background: var(--warm-white);
+  }
+
+  #faux-remedes h2 {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    margin-bottom: 2rem;
+    font-weight: 300;
+    font-style: italic;
+  }
+
+  .remedies-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 2.5rem 0;
+  }
+
+  .remedy-row {
+    display: grid;
+    grid-template-columns: 1fr 40px 1fr;
+    align-items: center;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--pale-rose);
+  }
+
+  .remedy-row:last-child { border-bottom: none; }
+
+  .remedy-tried {
+    font-size: 0.95rem;
+    color: var(--mid);
+  }
+
+  .remedy-tried strong { display: block; font-weight: 500; color: var(--charcoal); margin-bottom: 0.25rem; }
+
+  .remedy-arrow {
+    text-align: center;
+    color: var(--light-mid);
+    font-size: 1.2rem;
+  }
+
+  .remedy-result {
+    font-size: 0.9rem;
+    color: var(--light-mid);
+    font-style: italic;
+  }
+
+  .big-pivot {
+    margin: 3rem 0;
+    padding: 2.5rem;
+    background: var(--charcoal);
+    color: var(--cream);
+  }
+
+  .big-pivot p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .big-pivot strong {
+    font-style: normal;
+    font-weight: 500;
+    color: var(--dusty-rose);
+  }
+
+  /* ======== DIFFÉRENCIATION ======== */
+  #differents {
+    background: var(--pale-rose);
+  }
+
+  #differents h2 {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+    font-style: italic;
+  }
+
+  .diff-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .diff-item {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-bottom: 2px;
+  }
+
+  .diff-non {
+    background: white;
+    padding: 1.25rem 1.5rem;
+    opacity: 0.55;
+  }
+
+  .diff-oui {
+    background: var(--charcoal);
+    color: var(--cream);
+    padding: 1.25rem 1.5rem;
+  }
+
+  .diff-tag {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    opacity: 0.5;
+  }
+
+  .diff-non .diff-tag { color: var(--charcoal); }
+  .diff-oui .diff-tag { color: var(--cream); }
+
+  .diff-non p, .diff-oui p {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  /* ======== PROGRAMME ======== */
+  #programme {
+    background: var(--warm-white);
+  }
+
+  #programme h2 {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    margin-bottom: 0.5rem;
+    font-weight: 300;
+    font-style: italic;
+  }
+
+  .pillars {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    margin-top: 3rem;
+  }
+
+  .pillar {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .pillar-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem;
+    font-weight: 300;
+    color: var(--pale-rose);
+    line-height: 1;
+    text-align: right;
+    padding-top: 0.25rem;
+  }
+
+  .pillar-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    margin-bottom: 0.25rem;
+    color: var(--charcoal);
+  }
+
+  .pillar-sub {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--light-mid);
+    margin-bottom: 1rem;
+  }
+
+  .pillar-content p {
+    color: var(--mid);
+    font-size: 0.95rem;
+  }
+
+  .modules-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-top: 1rem;
+  }
+
+  .module-item {
+    font-size: 0.875rem;
+    color: var(--charcoal);
+    padding: 0.5rem 0.75rem;
+    background: var(--cream);
+    border-left: 2px solid var(--dusty-rose);
+  }
+
+  /* ======== LIVRABLES ======== */
+  #livrables {
+    background: var(--cream);
+  }
+
+  #livrables h2 {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+    font-style: italic;
+  }
+
+  .livrables-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-bottom: 3rem;
+  }
+
+  .livrable-card {
+    background: white;
+    padding: 1.5rem;
+  }
+
+  .livrable-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--pale-rose);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    font-size: 0.85rem;
+    color: var(--deep-rose);
+    font-weight: 500;
+  }
+
+  .livrable-card h3 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.5rem;
+    color: var(--charcoal);
+  }
+
+  .livrable-card p {
+    font-size: 0.875rem;
+    color: var(--mid);
+    line-height: 1.6;
+  }
+
+  /* ======== LAETITIA ======== */
+  #laetitia {
+    background: var(--charcoal);
+    color: var(--cream);
+  }
+
+  #laetitia h2 {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    margin-bottom: 2rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--cream);
+  }
+
+  .laetitia-intro {
+    color: var(--gold-light);
+    font-size: 0.95rem;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+
+  .laetitia-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--dusty-rose);
+    line-height: 1.5;
+    padding: 1.5rem 0;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    margin: 2rem 0;
+  }
+
+  .credentials {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  .credential-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.875rem;
+    color: rgba(253,250,246,0.7);
+  }
+
+  .credential-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--dusty-rose);
+    flex-shrink: 0;
+  }
+
+  /* ======== TÉMOIGNAGES ======== */
+  #temoignages {
+    background: var(--pale-rose);
+  }
+
+  #temoignages h2 {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+    font-style: italic;
+  }
+
+  .temoignages-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .temoignage {
+    background: white;
+    padding: 2rem 2rem 1.5rem;
+    position: relative;
+  }
+
+  .temoignage-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--charcoal);
+    line-height: 1.6;
+    margin-bottom: 1.25rem;
+  }
+
+  .temoignage-author {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--light-mid);
+  }
+
+  /* ======== FAQ ======== */
+  #faq {
+    background: var(--warm-white);
+  }
+
+  #faq h2 {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+    font-style: italic;
+  }
+
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .faq-item {
+    border-bottom: 1px solid var(--pale-rose);
+    padding: 1.5rem 0;
+  }
+
+  .faq-item:first-child { border-top: 1px solid var(--pale-rose); }
+
+  .faq-q {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+    margin-bottom: 0.75rem;
+    color: var(--charcoal);
+  }
+
+  .faq-a {
+    font-size: 0.95rem;
+    color: var(--mid);
+    line-height: 1.7;
+  }
+
+  /* ======== CTA FINAL ======== */
+  #cta-final {
+    background: var(--cream);
+    text-align: center;
+    padding: 7rem 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #cta-final::before {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: 50%;
+    transform: translateX(-50%);
+    width: 600px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, var(--pale-rose) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  #cta-final h2 {
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 300;
+    font-style: italic;
+    margin-bottom: 1.5rem;
+    line-height: 1.15;
+  }
+
+  #cta-final h2 em {
+    font-style: normal;
+    color: var(--deep-rose);
+  }
+
+  .cta-body {
+    font-size: 1.05rem;
+    color: var(--mid);
+    max-width: 520px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.8;
+  }
+
+  .cta-note {
+    margin-top: 1rem;
+    font-size: 12px;
+    color: var(--light-mid);
+    letter-spacing: 0.05em;
+  }
+
+  /* ======== RESPONSIVE ======== */
+  @media (max-width: 640px) {
+    section { padding: 3.5rem 0; }
+    .deux-colonnes { grid-template-columns: 1fr; }
+    .livrables-grid { grid-template-columns: 1fr; }
+    .diff-item { grid-template-columns: 1fr; }
+    .diff-non { display: none; }
+    .pillar { grid-template-columns: 1fr; }
+    .pillar-num { font-size: 3rem; text-align: left; }
+    .remedy-row { grid-template-columns: 1fr; gap: 0.5rem; }
+    .remedy-arrow { display: none; }
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up {
+    animation: fadeUp 0.7s ease both;
+  }
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.25s; }
+  .delay-3 { animation-delay: 0.4s; }
+  .delay-4 { animation-delay: 0.55s; }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(253,250,246,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--pale-rose);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .nav-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--charcoal);
+    text-decoration: none;
+  }
+
+  .nav-cta {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--deep-rose);
+    text-decoration: none;
+    font-weight: 500;
+    transition: opacity 0.2s;
+  }
+
+  .nav-cta:hover { opacity: 0.65; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-brand">Renaissance Intime</a>
+  <a href="#cta-final" class="nav-cta">Réserver un appel</a>
+</nav>
+
+
+<!-- ======= HERO ======= -->
+<section id="hero">
+  <div class="container">
+    <p class="hero-label fade-up">Accompagnement · 12 semaines · Laetitia, sexologue clinicienne</p>
+    <h1 class="fade-up delay-1">
+      Tu n'as plus envie.<br>
+      Tu souffres parfois.<br>
+      <span>Et tu commences à croire<br>que c'est définitif.</span>
+    </h1>
+    <p class="hero-sub fade-up delay-2">
+      Renaissance Intime est un accompagnement de 12 semaines au croisement de la clinique sexologique et du travail identitaire profond — pour celles et ceux qui refusent de continuer à subir.
+    </p>
+    <div class="hero-cta-group fade-up delay-3">
+      <a href="#cta-final" class="btn">Réserver mon appel découverte</a>
+      <span class="hero-note">Appel offert · Sans engagement</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ======= MIROIR ======= -->
+<section id="miroir">
+  <div class="container">
+    <p class="section-label">Ce que tu vis</p>
+    <h2>Tu te reconnais<br><em>dans l'une de ces phrases ?</em></h2>
+
+    <p style="color: var(--mid);">Ce sont des pensées que tu n'as peut-être jamais dites à voix haute. Ou alors une seule fois — à quelqu'un qui n'a pas vraiment compris.</p>
+
+    <ul class="thought-list">
+      <li>
+        <span class="thought-quote">"</span>
+        Je ne ressens plus rien. Je suis là, mais je ne suis pas vraiment là.
+      </li>
+      <li>
+        <span class="thought-quote">"</span>
+        J'évite l'intimité. Je trouve des excuses. Et après, je m'en veux.
+      </li>
+      <li>
+        <span class="thought-quote">"</span>
+        Mon corps ne répond plus comme avant. J'ai peur que ce soit permanent.
+      </li>
+      <li>
+        <span class="thought-quote">"</span>
+        Je ne me reconnais plus dans ce que je vis. Comme si une partie de moi s'était éteinte.
+      </li>
+      <li>
+        <span class="thought-quote">"</span>
+        Je me sens anormal(e). Et je ne sais pas à qui en parler.
+      </li>
+    </ul>
+
+    <p style="color: var(--mid);">Si tu t'es reconnu(e) — même partiellement — dans l'une de ces phrases, tu n'es pas seul(e). Et surtout : ce n'est pas une fatalité.</p>
+
+    <div class="btn-center" style="text-align: left;">
+      <a href="#cta-final" class="btn btn-outline">Réserver mon appel découverte</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ======= SURFACE & RACINE ======= -->
+<section id="racine">
+  <div class="container">
+    <p class="section-label">Comprendre ce qui se passe vraiment</p>
+    <h2>Ce que tu vois.<br><em>Ce qui se passe vraiment.</em></h2>
+
+    <p style="color: var(--mid); margin-bottom: 0.5rem;">
+      Ta sexualité ne s'est pas "cassée" par accident. Ce que tu vis en surface — la baisse de désir, les douleurs, les blocages — est le résultat de quelque chose de plus profond. Un décalage entre qui tu es et ce que tu vis intimement.
+    </p>
+
+    <div class="deux-colonnes" style="margin-top: 2.5rem;">
+      <div class="colonne-block colonne-surface">
+        <p class="col-label">En surface — ce que tu vois</p>
+        <ul>
+          <li>Le désir a disparu. Tu ne sais pas où ni quand.</li>
+          <li>Les rapports deviennent une obligation, ou une douleur.</li>
+          <li>Ton corps ne répond plus — érection, éjaculation, vaginisme…</li>
+          <li>Tu évites, tu repousses, tu trouves des excuses.</li>
+          <li>Tu te demandes si c'est "normal".</li>
+        </ul>
+      </div>
+      <div class="colonne-block colonne-racine-bg">
+        <p class="col-label" style="color: var(--cream);">À la racine — ce qui se joue vraiment</p>
+        <ul>
+          <li>Une coupure progressive avec ton propre corps, tes sensations.</li>
+          <li>Des croyances héritées sur ce que la sexualité "devrait" être.</li>
+          <li>Un schéma de protection que ton système nerveux a installé.</li>
+          <li>Un rapport à toi-même — l'estime, la confiance, la honte — qui colore tout.</li>
+          <li>Une identité intime qui ne te ressemble plus, ou que tu n'as jamais construite.</li>
+        </ul>
+      </div>
+    </div>
+
+    <p style="color: var(--mid); margin-top: 2rem;">
+      Traiter la surface sans toucher à la racine, c'est mettre un pansement sur quelque chose qui vient de beaucoup plus loin. C'est pour ça que les solutions classiques n'ont pas suffi.
+    </p>
+  </div>
+</section>
+
+
+<!-- ======= FAUX REMÈDES ======= -->
+<section id="faux-remedes">
+  <div class="container">
+    <p class="section-label">Pourquoi ça n'a pas marché</p>
+    <h2>Tu as déjà essayé<br><em>de comprendre.</em></h2>
+
+    <p style="color: var(--mid);">Peut-être même plusieurs fois, sérieusement, avec de l'espoir. Et il s'est peut-être passé quelque chose — quelques semaines de mieux — avant que tout revienne comme avant. Ou rien du tout. Tu t'es senti(e) encore plus seul(e) qu'avant d'essayer.</p>
+
+    <div class="remedies-grid">
+      <div class="remedy-row">
+        <div class="remedy-tried">
+          <strong>Les consultations ponctuelles</strong>
+          Tu y es allé(e). Tu as parlé. On t'a écouté(e).
+        </div>
+        <div class="remedy-arrow">→</div>
+        <div class="remedy-result">Mais une heure par mois ne suffit pas à défaire ce qui s'est construit sur des années.</div>
+      </div>
+      <div class="remedy-row">
+        <div class="remedy-tried">
+          <strong>Les podcasts et contenus éducatifs</strong>
+          Tu as compris des choses. Tu sais mieux nommer ce que tu vis.
+        </div>
+        <div class="remedy-arrow">→</div>
+        <div class="remedy-result">Mais comprendre intellectuellement n'a pas changé ce que tu ressens dans ton corps.</div>
+      </div>
+      <div class="remedy-row">
+        <div class="remedy-tried">
+          <strong>Une thérapie généraliste</strong>
+          Tu as travaillé sur toi. C'était utile, peut-être, pour d'autres choses.
+        </div>
+        <div class="remedy-arrow">→</div>
+        <div class="remedy-result">Mais la sexualité et l'identité intime n'ont pas vraiment été au cœur — ou pas assez longtemps, assez profondément.</div>
+      </div>
+      <div class="remedy-row">
+        <div class="remedy-tried">
+          <strong>Attendre que ça passe</strong>
+          Tu t'es dit que c'était le stress, la fatigue, une mauvaise période.
+        </div>
+        <div class="remedy-arrow">→</div>
+        <div class="remedy-result">Et tu attends toujours. Depuis des mois. Parfois des années.</div>
+      </div>
+    </div>
+
+    <div class="big-pivot">
+      <p>Ce n'est pas de ta faute si rien n'a fonctionné. Ces approches travaillent sur le symptôme. <strong>Ce programme travaille sur la racine.</strong> La différence est totale.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ======= DIFFÉRENCIATION ======= -->
+<section id="differents">
+  <div class="container">
+    <p class="section-label">Ce qui change tout</p>
+    <h2>Un accompagnement<br><em>construit différemment.</em></h2>
+    <p style="color: var(--mid); margin-bottom: 2.5rem;">Voici, concrètement, pourquoi Renaissance Intime produit une transformation qui tient — là où les autres approches ont buté.</p>
+
+    <div class="diff-list">
+      <div class="diff-item">
+        <div class="diff-non">
+          <p class="diff-tag">Ce que ce n'est pas</p>
+          <p>De l'éducation sexuelle. Des conseils génériques. Des vidéos à consommer.</p>
+        </div>
+        <div class="diff-oui">
+          <p class="diff-tag">Ce que c'est</p>
+          <p>Un accompagnement sur-mesure, construit sur <em>ton</em> histoire, <em>ton</em> rythme, <em>tes</em> blocages. Pas un protocole identique pour tout le monde.</p>
+        </div>
+      </div>
+      <div class="diff-item">
+        <div class="diff-non">
+          <p class="diff-tag">Ce que ce n'est pas</p>
+          <p>Un traitement du symptôme — la douleur, l'absence de désir, le blocage pris isolément.</p>
+        </div>
+        <div class="diff-oui">
+          <p class="diff-tag">Ce que c'est</p>
+          <p>Un travail sur le décalage profond entre qui tu es et ce que tu vis intimement. La racine — pas la surface.</p>
+        </div>
+      </div>
+      <div class="diff-item">
+        <div class="diff-non">
+          <p class="diff-tag">Ce que ce n'est pas</p>
+          <p>Une consultation ponctuelle, une séance par-ci par-là, sans fil conducteur.</p>
+        </div>
+        <div class="diff-oui">
+          <p class="diff-tag">Ce que c'est</p>
+          <p>Un arc de transformation structuré sur 12 semaines — avec un début, une progression, et une arrivée claire.</p>
+        </div>
+      </div>
+      <div class="diff-item">
+        <div class="diff-non">
+          <p class="diff-tag">Ce que ce n'est pas</p>
+          <p>Comprendre pour comprendre. Savoir sans changer.</p>
+        </div>
+        <div class="diff-oui">
+          <p class="diff-tag">Ce que c'est</p>
+          <p>Se transformer. Dans le corps, dans le rapport à soi, dans ce qu'on vit intimement. Une réconciliation qui tient.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ======= PROGRAMME ======= -->
+<section id="programme">
+  <div class="container">
+    <p class="section-label">Le programme</p>
+    <h2>Un chemin en trois temps.<br><em>Pas une accumulation de séances.</em></h2>
+
+    <p style="color: var(--mid);">Renaissance Intime est construit comme un arc narratif complet. Chaque pilier s'appuie sur le précédent. On ne survole pas — on traverse.</p>
+
+    <div class="pillars">
+
+      <div class="pillar">
+        <div class="pillar-num">1</div>
+        <div class="pillar-content">
+          <p class="pillar-sub">Semaines 1 à 4</p>
+          <p class="pillar-title">Réveil — Je me découvre</p>
+          <p>Avant de transformer quoi que ce soit, il faut comprendre ce qui t'a construit(e). On revient à ton histoire intime — sans jugement, sans urgence. Tu mets des mots sur ce que tu n'avais peut-être jamais formulé. Tu commences à comprendre d'où vient ton désir, ce qui l'éteint, ce qui pourrait le réveiller.</p>
+          <p style="color: var(--mid);">C'est souvent le moment où quelque chose se dépose — un soulagement de nommer ce qui était tapi dans l'ombre depuis longtemps.</p>
+          <div class="modules-list">
+            <div class="module-item">Mon histoire intime</div>
+            <div class="module-item">Comprendre mon désir</div>
+            <div class="module-item">Mes croyances intimes</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pillar">
+        <div class="pillar-num">2</div>
+        <div class="pillar-content">
+          <p class="pillar-sub">Semaines 5 à 8</p>
+          <p class="pillar-title">Libération — Je me libère</p>
+          <p>On identifie et on défait ce qui t'enferme. Les schémas hérités, les protections devenues prisons, les croyances qui dirigent ton corps à ton insu. Tu réapprends à habiter ton corps — à réguler ce qui te traverse plutôt que de le subir ou l'éviter.</p>
+          <p style="color: var(--mid);">C'est souvent le pilier le plus intense — et le plus libérateur. Parce qu'on touche à ce qui bloquait vraiment.</p>
+          <div class="modules-list">
+            <div class="module-item">Mes blocages intimes</div>
+            <div class="module-item">Retour au corps</div>
+            <div class="module-item">Réguler mes émotions</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pillar">
+        <div class="pillar-num">3</div>
+        <div class="pillar-content">
+          <p class="pillar-sub">Semaines 9 à 12</p>
+          <p class="pillar-title">Épanouissement — Je me réinvente</p>
+          <p>Tu construis l'intimité qui te ressemble. Tu apprends à communiquer ce que tu désires et ce que tu refuses. Tu choisis ta sexualité, au lieu de la subir. Tu repars avec quelque chose que personne ne peut t'enlever — une relation à toi-même qui a changé.</p>
+          <p style="color: var(--mid);">Ce n'est pas la fin d'un programme. C'est le début de quelque chose.</p>
+          <div class="modules-list">
+            <div class="module-item">Communication intime</div>
+            <div class="module-item">Cultiver le désir dans la durée</div>
+            <div class="module-item">Ma sexualité, ma liberté</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ======= LIVRABLES ======= -->
+<section id="livrables">
+  <div class="container">
+    <p class="section-label">Ce qui rythme tes 12 semaines</p>
+    <h2>Un cadre précis.<br><em>Un suivi continu.</em></h2>
+    <p style="color: var(--mid); margin-bottom: 2.5rem;">Tu ne seras jamais seul(e) face à un exercice sans savoir quoi en faire. Voici comment on avance ensemble.</p>
+
+    <div class="livrables-grid">
+      <div class="livrable-card">
+        <div class="livrable-icon">9</div>
+        <h3>Modules vidéo progressifs</h3>
+        <p>À parcourir à ton rythme, entre nos rendez-vous. Jamais du contenu à consommer passivement — toujours ancré dans ta situation réelle.</p>
+      </div>
+      <div class="livrable-card">
+        <div class="livrable-icon">5</div>
+        <h3>Consultations cliniques</h3>
+        <p>Réparties sur les 12 semaines — entrée, bilans de transition, et clôture. Des points précis, stratégiques, avec un regard clinique sur ta progression.</p>
+      </div>
+      <div class="livrable-card">
+        <div class="livrable-icon">✦</div>
+        <h3>Workbook personnalisé</h3>
+        <p>Rédigé spécifiquement pour toi, à partir de ton histoire et de tes besoins. Pas un document générique — un outil conçu pour <em>ta</em> situation.</p>
+      </div>
+      <div class="livrable-card">
+        <div class="livrable-icon">♪</div>
+        <h3>Note vocale chaque lundi</h3>
+        <p>Pour garder le fil entre les rendez-vous, t'orienter dans la semaine, et te rappeler que tu n'avances pas seul(e).</p>
+      </div>
+      <div class="livrable-card">
+        <div class="livrable-icon">✉</div>
+        <h3>Messagerie WhatsApp</h3>
+        <p>Pour tes questions, tes doutes, tes avancées. Réponse sous 48h — pour ne jamais rester bloqué(e) seul(e) face à quelque chose.</p>
+      </div>
+      <div class="livrable-card">
+        <div class="livrable-icon">↗</div>
+        <h3>Orientation multidisciplinaire</h3>
+        <p>Si ta situation nécessite un suivi complémentaire — médical, psychologique — Laetitia travaille en réseau et oriente activement. Tu n'es jamais seul(e) face à la complexité.</p>
+      </div>
+    </div>
+
+    <div class="btn-center" style="text-align: left;">
+      <a href="#cta-final" class="btn">Réserver mon appel découverte</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ======= LAETITIA ======= -->
+<section id="laetitia">
+  <div class="container">
+    <p class="section-label" style="color: rgba(253,250,246,0.45);">Qui t'accompagne</p>
+    <h2>Laetitia</h2>
+
+    <p class="laetitia-intro">
+      J'ai d'abord été infirmière. Puis quelque chose m'a amenée à vouloir comprendre plus profondément — pas seulement les corps, mais ce qui se joue entre les corps, dans les couples, dans les individus.
+    </p>
+
+    <p class="laetitia-intro">
+      J'ai changé de région. Parcouru 400 kilomètres. Obtenu un DU en Santé Sexuelle et Droits Humains, puis le DIU de Sexologie Clinique à la Faculté de Médecine Paul Sabatier II à Toulouse. Parce que je savais que c'était là que je devais aller.
+    </p>
+
+    <div class="laetitia-quote">
+      Ce qui m'a amenée à la sexologie, c'est d'abord une expérience personnelle. J'ai connu ce décalage dont je parle aujourd'hui. L'amour était là, mais quelque chose en moi se désajustait. Et j'ai voulu comprendre.
+    </div>
+
+    <p class="laetitia-intro">
+      Ce que j'ai appris au fil de mon parcours clinique, c'est que ce n'est jamais une question de symptôme. C'est toujours une question d'identité. Une sexualité subie érode la confiance, abîme l'estime de soi — dans tous les domaines. À l'inverse, une sexualité comprise et choisie transforme bien plus que l'intimité.
+    </p>
+
+    <p class="laetitia-intro">
+      C'est ce que j'accompagne. Et c'est pour ça que comprendre ne suffit pas — il faut se choisir, se prioriser, se transformer.
+    </p>
+
+    <div class="credentials">
+      <div class="credential-item">
+        <div class="credential-dot"></div>
+        Infirmière diplômée d'État
+      </div>
+      <div class="credential-item">
+        <div class="credential-dot"></div>
+        DU en Santé Sexuelle et Droits Humains
+      </div>
+      <div class="credential-item">
+        <div class="credential-dot"></div>
+        DIU de Sexologie Clinique — Faculté de Médecine Paul Sabatier II, Toulouse
+      </div>
+      <div class="credential-item">
+        <div class="credential-dot"></div>
+        Réseau multidisciplinaire actif pour les orientations complémentaires
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ======= TÉMOIGNAGES ======= -->
+<section id="temoignages">
+  <div class="container">
+    <p class="section-label">Ce qu'elles en disent</p>
+    <h2>Des transformations<br><em>qui parlent d'elles-mêmes.</em></h2>
+
+    <div class="temoignages-stack">
+      <div class="temoignage">
+        <p class="temoignage-text">
+          "Jamais je n'aurais imaginé qu'en si peu de semaines, j'allais devenir la femme que je suis maintenant. Continue ce que tu fais et ne change jamais."
+        </p>
+        <p class="temoignage-author">Accompagnée — programme Renaissance Intime</p>
+      </div>
+      <div class="temoignage">
+        <p class="temoignage-text">
+          "Je pensais que c'était seulement un problème sexuel. Et grâce à ce programme, je me rends compte que notre travail ensemble, c'est bien plus que ça — c'est au-delà du symptôme. Je reprends considérablement pleine confiance en moi. J'ose exprimer ce que je désire, j'ose dire non, et je comprends mon corps quand il se manifeste. C'est incroyable, ce changement."
+        </p>
+        <p class="temoignage-author">Accompagnée — programme Renaissance Intime</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ======= FAQ ======= -->
+<section id="faq">
+  <div class="container">
+    <p class="section-label">Tes questions</p>
+    <h2>Ce que tu te demandes<br><em>peut-être en lisant ça.</em></h2>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <p class="faq-q">Ce programme est-il fait pour moi si je n'ai pas de "problème" clairement identifié ?</p>
+        <p class="faq-a">Oui. Il n'est pas nécessaire d'avoir un diagnostic ou un trouble précis. Si tu ressens un décalage — même diffus, même difficile à nommer — entre qui tu es et ce que tu vis intimement, c'est suffisant. L'inconfort qui ne se laisse pas nommer est souvent le signal le plus important.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Ce programme s'adresse-t-il aux hommes aussi ?</p>
+        <p class="faq-a">Oui, pleinement. Laetitia accompagne hommes et femmes. Les blocages, les schémas, les décalages identitaires — ils ne connaissent pas de genre. L'accompagnement est entièrement sur-mesure selon ta situation.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">J'ai déjà fait une thérapie, une sexothérapie, des consultations. Qu'est-ce qui est différent ici ?</p>
+        <p class="faq-a">Comprendre n'est pas se transformer — et c'est probablement là que ça a buté. Ce programme ne travaille pas sur un symptôme isolé, ni sur un seul angle. Il combine la rigueur clinique d'une sexologue, le travail identitaire profond, et un cadre structuré sur 12 semaines. C'est un autre niveau de travail.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Je suis très occupé(e). Comment je vais trouver le temps ?</p>
+        <p class="faq-a">Quelques heures par semaine, à ton rythme entre les séances. Mais sois honnête avec toi-même : l'absence de temps est souvent la première manière de se protéger de ce qui nous fait peur. Ce programme demande un engagement. Pas de la perfection — une priorité que tu te donnes à toi-même.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Et si ma situation nécessite quelque chose de plus médical ?</p>
+        <p class="faq-a">C'est anticipé. Laetitia travaille avec un réseau multidisciplinaire et oriente activement quand c'est pertinent — gynécologue, médecin, kiné spécialisé en rééducation périnéale, etc. Tu ne seras jamais seul(e) face à quelque chose qui dépasse le cadre de l'accompagnement.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Comment se passe le premier contact ?</p>
+        <p class="faq-a">Tu réserves un appel découverte offert. On explore ensemble ce que tu traverses, ce que tu cherches, et si ce programme est le bon cadre pour toi. Aucun engagement à l'issue de l'appel — et si ce n'est pas la bonne chose, Laetitia te le dit franchement.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ======= INVESTISSEMENT ======= -->
+<section id="investissement" style="background: var(--cream); padding: 5rem 0;">
+  <div class="container">
+    <p class="section-label">Investissement</p>
+    <h2>Renaissance Intime<br><em>12 semaines d'accompagnement.</em></h2>
+
+    <p style="color: var(--mid); margin-bottom: 3rem;">
+      Avant de regarder le tarif, rappelle-toi de ce que tu emportes : un workbook personnalisé, 5 consultations cliniques, 9 modules progressifs, un suivi WhatsApp continu, et une note vocale chaque semaine. Pas une formation à consommer — un accompagnement qui te suit pas à pas pendant 3 mois.
+    </p>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-bottom: 2.5rem;">
+
+      <!-- Option 2x -->
+      <div style="background: white; padding: 2rem 2rem 2.5rem; border: 0.5px solid var(--pale-rose);">
+        <p style="font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--light-mid); margin-bottom: 1.25rem;">Paiement en 2 fois</p>
+        <div style="display: flex; align-items: baseline; gap: 0.5rem; margin-bottom: 0.5rem;">
+          <span style="font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 300; color: var(--charcoal); line-height: 1;">2 × 465 €</span>
+        </div>
+        <p style="font-size: 0.875rem; color: var(--light-mid); margin-bottom: 2rem;">Soit 930 € au total · Prélevé à J+0 et J+30</p>
+        <a href="#cta-final" class="btn btn-outline" style="display: block; text-align: center; padding: 0.9rem 1.5rem; font-size: 13px;">Réserver mon appel</a>
+      </div>
+
+      <!-- Option 3x — mis en avant -->
+      <div style="background: var(--charcoal); padding: 2rem 2rem 2.5rem; position: relative;">
+        <p style="font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dusty-rose); margin-bottom: 1.25rem;">Paiement en 3 fois</p>
+        <div style="display: flex; align-items: baseline; gap: 0.5rem; margin-bottom: 0.5rem;">
+          <span style="font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 300; color: var(--cream); line-height: 1;">3 × 316 €</span>
+        </div>
+        <p style="font-size: 0.875rem; color: rgba(253,250,246,0.5); margin-bottom: 2rem;">Soit 948 € au total · Prélevé à J+0, J+30 et J+60</p>
+        <a href="#cta-final" class="btn" style="display: block; text-align: center; padding: 0.9rem 1.5rem; font-size: 13px; background: var(--deep-rose);">Réserver mon appel</a>
+      </div>
+
+    </div>
+
+    <!-- Réassurance -->
+    <div style="background: var(--pale-rose); padding: 1.5rem 2rem; border-left: 2px solid var(--dusty-rose);">
+      <p style="font-size: 0.9rem; color: var(--mid); margin: 0; line-height: 1.7;">
+        <strong style="color: var(--charcoal); display: block; margin-bottom: 0.4rem;">L'appel découverte d'abord — toujours.</strong>
+        Le tarif n'est jamais communiqué avant l'appel. Pas pour créer de la pression — mais parce que Laetitia vérifie d'abord que ce programme est vraiment fait pour toi. Si ce n'est pas le cas, elle te le dit. Sans détour.
+      </p>
+    </div>
+
+    <!-- Rappel de valeur -->
+    <div style="margin-top: 2.5rem;">
+      <p style="font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-style: italic; font-weight: 300; color: var(--mid); line-height: 1.6;">
+        Ce que tu investis ici, ce n'est pas dans un programme. C'est dans le rapport que tu as avec toi-même — et ça, ça transforme bien plus que ton intimité.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ======= CTA FINAL ======= -->
+<section id="cta-final">
+  <div class="container">
+    <p class="section-label" style="text-align: center;">Maintenant</p>
+    <h2>Tu as lu jusqu'ici.<br>Ce n'est pas<br><em>un hasard.</em></h2>
+    <p class="cta-body">
+      Une partie de toi sait déjà que ça ne va pas "passer tout seul". Que ça fait trop longtemps. Que tu mérites autre chose que de continuer à subir en silence.<br><br>
+      L'appel découverte est offert, sans engagement. 30 minutes pour explorer ta situation ensemble — et savoir si ce programme est fait pour toi.
+    </p>
+    <a href="#" class="btn">Réserver mon appel découverte</a>
+    <p class="cta-note">Appel offert · Sans engagement · Laetitia lit chaque demande avec attention</p>
+  </div>
+</section>
+
+</body>
+</html>
